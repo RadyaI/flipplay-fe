@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daftar Akun — FlipPlay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@600;700&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./css/output.css" />
+</head>
+<body class="min-h-screen bg-halftone-cream text-fp-ink flex flex-col">
+
+  <!-- ========================================== -->
+  <!-- MINIMAL STICKY NAVBAR                      -->
+  <!-- ========================================== -->
+  <header class="sticky top-0 z-40 bg-fp-paper border-b-[3px] border-fp-ink">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between gap-3">
+      <a href="index.html" class="inline-flex items-center gap-1.5 group">
+        <span class="inline-block px-2.5 py-1 bg-fp-yellow border-[3px] border-fp-ink neo-shadow-xs font-display font-extrabold text-lg sm:text-xl leading-none tracking-tight text-fp-ink -rotate-2 group-hover:rotate-0 transition-transform">
+          Flip
+        </span>
+        <span class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-fp-ink">
+          Play
+        </span>
+      </a>
+
+      <div class="flex items-center gap-2.5">
+        <a
+          href="index.html"
+          class="neo-btn-sm px-3.5 py-2 text-xs uppercase bg-fp-cream hover:bg-fp-yellow text-fp-ink"
+        >
+          ← Katalog
+        </a>
+        <a
+          href="login.html"
+          class="hidden sm:inline-flex neo-btn-sm px-4 py-2 text-xs uppercase bg-fp-yellow hover:bg-fp-pink text-fp-ink"
+        >
+          Masuk
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================== -->
+  <!-- MAIN: FLIPPED LAYOUT (FORM KIRI, CLUB KANAN) -->
+  <!-- ========================================== -->
+  <main class="flex-1 flex items-center py-8 sm:py-12">
+    <div class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+
+        <!-- Left (Desktop) & Top (Mobile): Registration Form Sheet -->
+        <section class="lg:col-span-6">
+          <div class="relative max-w-md mx-auto w-full">
+            <!-- Layered Sky Blue Backing -->
+            <div
+              aria-hidden="true"
+              class="hidden sm:block pointer-events-none absolute inset-0 bg-fp-blue border-[3px] border-fp-ink -translate-x-2 translate-y-2.5 rotate-1"
+            ></div>
+
+            <div class="relative z-10 neo-panel bg-fp-paper overflow-hidden">
+              <!-- Dark Header Bar -->
+              <div class="bg-fp-ink text-fp-cream px-5 py-3 border-b-[3px] border-fp-ink flex items-center justify-between gap-2">
+                <span class="font-mono text-[11px] font-bold uppercase tracking-widest text-fp-mint">
+                  ✦ NEW MEMBER FORM
+                </span>
+                <span class="font-mono text-[10px] font-bold uppercase px-2 py-0.5 bg-fp-blue text-fp-ink border border-fp-cream">
+                  ROLE: USER
+                </span>
+              </div>
+
+              <div class="p-6 sm:p-7">
+                <div class="mb-5 pb-4 border-b-[2.5px] border-dashed border-fp-ink/30">
+                  <div class="flex items-center gap-2">
+                    <span class="neo-sticker text-[10px] px-2.5 py-0.5 bg-fp-mint text-fp-ink -rotate-1">
+                      100% GRATIS
+                    </span>
+                  </div>
+                  <h2 class="mt-2.5 font-display font-extrabold text-2xl sm:text-3xl leading-tight text-fp-ink">
+                    Bikin Akun Baru
+                  </h2>
+                  <p class="mt-1 text-xs sm:text-sm font-medium text-fp-muted">
+                    Daftar sebentar buat mulai simpan koleksi &amp; catat episode.
+                  </p>
+                </div>
+
+                <!-- Global Form Alert -->
+                <div id="register-alert" class="hidden mb-5"></div>
+
+                <form id="register-form" novalidate class="space-y-4">
+                  <!-- 01. Nama -->
+                  <div>
+                    <label for="register-name" class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-fp-ink mb-1.5">
+                      <span class="font-mono text-[10px] px-1.5 py-0.5 bg-fp-mint border-2 border-fp-ink leading-none">01</span>
+                      <span>Nama Lengkap</span>
+                    </label>
+                    <input
+                      type="text"
+                      id="register-name"
+                      name="name"
+                      autocomplete="name"
+                      placeholder="Contoh: Raka Pratama"
+                      class="neo-input"
+                    />
+                    <p id="error-name" class="hidden font-mono text-[11px] font-bold text-fp-red mt-1.5 bg-[#fff2f2] border-2 border-fp-red px-2.5 py-1"></p>
+                  </div>
+
+                  <!-- 02. Email -->
+                  <div>
+                    <label for="register-email" class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-fp-ink mb-1.5">
+                      <span class="font-mono text-[10px] px-1.5 py-0.5 bg-fp-blue border-2 border-fp-ink leading-none">02</span>
+                      <span>Email</span>
+                    </label>
+                    <input
+                      type="email"
+                      id="register-email"
+                      name="email"
+                      autocomplete="email"
+                      placeholder="contoh@email.com"
+                      class="neo-input"
+                    />
+                    <p id="error-email" class="hidden font-mono text-[11px] font-bold text-fp-red mt-1.5 bg-[#fff2f2] border-2 border-fp-red px-2.5 py-1"></p>
+                  </div>
+
+                  <!-- 03. Password -->
+                  <div>
+                    <label for="register-password" class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-fp-ink mb-1.5">
+                      <span class="font-mono text-[10px] px-1.5 py-0.5 bg-fp-pink border-2 border-fp-ink leading-none">03</span>
+                      <span>Password</span>
+                    </label>
+                    <div class="relative">
+                      <input
+                        type="password"
+                        id="register-password"
+                        name="password"
+                        autocomplete="new-password"
+                        placeholder="Buat password yang aman"
+                        class="neo-input pr-14"
+                      />
+                      <button
+                        type="button"
+                        id="toggle-register-password"
+                        aria-label="Tampilkan atau sembunyikan password"
+                        class="absolute right-2 top-1/2 -translate-y-1/2 font-mono text-[10px] font-bold uppercase px-2 py-1 border-2 border-fp-ink bg-fp-cream hover:bg-fp-yellow text-fp-ink transition-colors cursor-pointer"
+                      >
+                        LIHAT
+                      </button>
+                    </div>
+                    <p class="mt-1 font-mono text-[10px] font-bold text-fp-muted">
+                      Gunakan minimal 6–8 karakter sesuai aturan server.
+                    </p>
+                    <p id="error-password" class="hidden font-mono text-[11px] font-bold text-fp-red mt-1.5 bg-[#fff2f2] border-2 border-fp-red px-2.5 py-1"></p>
+                  </div>
+
+                  <div class="pt-2">
+                    <button
+                      type="submit"
+                      class="neo-btn w-full py-3.5 px-5 text-sm uppercase bg-fp-pink hover:bg-fp-yellow text-fp-ink"
+                    >
+                      Daftar Akun Sekarang →
+                    </button>
+                  </div>
+                </form>
+
+                <div class="mt-6 pt-5 border-t-[2.5px] border-dashed border-fp-ink/30 text-center">
+                  <p class="text-xs sm:text-sm font-semibold text-fp-muted">
+                    Sudah punya akun?
+                    <a
+                      href="login.html"
+                      class="inline-block ml-1 px-2 py-0.5 bg-fp-yellow hover:bg-fp-mint border-2 border-fp-ink font-display font-extrabold text-xs uppercase text-fp-ink neo-shadow-xs transition-colors"
+                    >
+                      Masuk di sini →
+                    </a>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right (Desktop) & Bottom (Mobile): FlipPlay Club Perks Poster -->
+        <section class="lg:col-span-6">
+          <div class="relative">
+            <!-- Lavender Offset Backing -->
+            <div
+              aria-hidden="true"
+              class="hidden sm:block pointer-events-none absolute inset-0 bg-fp-lavender border-[3px] border-fp-ink translate-x-2.5 translate-y-2.5"
+            ></div>
+
+            <div class="relative z-10 bg-fp-mint border-[3px] border-fp-ink p-6 sm:p-8 overflow-hidden">
+              <!-- Single Clean Sparkle in Open Top-Right -->
+              <svg
+                class="hidden sm:block pointer-events-none absolute top-6 right-6 w-7 h-7 text-fp-yellow sticker-drop-sm rotate-12"
+                viewBox="0 0 32 32"
+                fill="currentColor"
+                stroke="#111111"
+                stroke-width="2.2"
+                aria-hidden="true"
+              >
+                <path d="M16 2 L19.5 12.5 L30 16 L19.5 19.5 L16 30 L12.5 19.5 L2 16 L12.5 12.5 Z" />
+              </svg>
+
+              <div class="inline-flex flex-wrap items-center gap-2 mb-4">
+                <span class="neo-sticker text-[10px] px-3 py-1 bg-fp-ink text-fp-mint -rotate-1">
+                  ★ FLIPPLAY CLUB
+                </span>
+                <span class="hidden lg:inline-flex items-center gap-1 font-mono text-[10px] font-bold uppercase px-2 py-0.5 bg-fp-paper border-2 border-fp-ink neo-shadow-xs">
+                  <span aria-hidden="true">←</span>
+                  <span>ISI DATA DI KIRI</span>
+                </span>
+              </div>
+
+              <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-[42px] leading-[1.1] tracking-tight text-fp-ink">
+                GABUNG &amp; BANGUN
+                <span class="highlight-chip bg-fp-yellow -rotate-1 my-1 mr-1">WATCHLIST</span>
+                <span class="inline-block underline-wavy-marker">VERSIMU!</span>
+              </h1>
+
+              <p class="mt-4 text-sm sm:text-base font-semibold text-fp-ink/90 leading-relaxed max-w-md">
+                Satu akun gratis untuk simpan film favorit, mantau progress maraton series, dan akses fitur FlipPlay kapan saja.
+              </p>
+
+              <!-- 3 Clean Stacked Perk Strips (Zero Overlap) -->
+              <div class="mt-7 space-y-3">
+                <div class="flex items-center gap-3.5 bg-fp-paper border-[2.5px] border-fp-ink neo-shadow-xs px-4 py-3">
+                  <span class="shrink-0 font-mono text-xs font-bold px-2 py-1 bg-fp-yellow border-2 border-fp-ink text-fp-ink">
+                    01
+                  </span>
+                  <div>
+                    <p class="font-display font-extrabold text-sm text-fp-ink leading-tight">
+                      Simpan ke Koleksiku
+                    </p>
+                    <p class="text-xs font-medium text-fp-muted mt-0.5">
+                      Klik + Koleksi langsung dari kartu katalog.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-3.5 bg-fp-paper border-[2.5px] border-fp-ink neo-shadow-xs px-4 py-3">
+                  <span class="shrink-0 font-mono text-xs font-bold px-2 py-1 bg-fp-pink border-2 border-fp-ink text-fp-ink">
+                    02
+                  </span>
+                  <div>
+                    <p class="font-display font-extrabold text-sm text-fp-ink leading-tight">
+                      Track Progress Episode
+                    </p>
+                    <p class="text-xs font-medium text-fp-muted mt-0.5">
+                      Stepper +/− biar catat episode makin sat-set.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-3.5 bg-fp-paper border-[2.5px] border-fp-ink neo-shadow-xs px-4 py-3">
+                  <span class="shrink-0 font-mono text-xs font-bold px-2 py-1 bg-fp-blue border-2 border-fp-ink text-fp-ink">
+                    03
+                  </span>
+                  <div>
+                    <p class="font-display font-extrabold text-sm text-fp-ink leading-tight">
+                      Sesi JWT Aman
+                    </p>
+                    <p class="text-xs font-medium text-fp-muted mt-0.5">
+                      Langsung login setelah daftar, siap pakai.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Mini Taped Club Card Stamp -->
+              <div class="mt-8 pt-2">
+                <div class="relative bg-fp-cream border-[2.5px] border-fp-ink neo-shadow-sm px-4 pt-5 pb-3.5 rotate-1 hover:rotate-0 transition-transform flex flex-wrap items-center justify-between gap-2">
+                  <span class="washi-tape bg-fp-pink/95 -top-2.5 left-6 w-12 h-3.5 -rotate-3"></span>
+                  <div>
+                    <p class="font-mono text-[9px] font-bold uppercase tracking-widest text-fp-muted">
+                      FLIPPLAY MEMBER CARD
+                    </p>
+                    <p class="font-display font-extrabold text-sm uppercase text-fp-ink mt-0.5">
+                      STATUS: <span class="underline decoration-[2.5px] decoration-fp-pink">READY TO WATCH</span>
+                    </p>
+                  </div>
+                  <span class="font-mono text-[10px] font-bold uppercase px-2 py-0.5 bg-fp-yellow border-2 border-fp-ink text-fp-ink">
+                    USER PASS
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- ========================================== -->
+  <!-- COMPACT FOOTER                             -->
+  <!-- ========================================== -->
+  <footer class="bg-fp-ink text-fp-cream border-t-[3px] border-fp-ink">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div class="flex items-center gap-2">
+        <span class="px-2 py-0.5 bg-fp-yellow text-fp-ink border-2 border-fp-cream font-display font-extrabold text-xs -rotate-2">
+          Flip
+        </span>
+        <span class="font-display font-extrabold text-sm text-fp-cream">Play</span>
+        <span class="font-mono text-[10px] text-fp-mint ml-2">// JOIN THE CLUB</span>
+      </div>
+      <p class="font-mono text-[10px] text-fp-cream/75 uppercase tracking-wider">
+        HTML + TAILWIND V4 • INTEGRATED WITH LARAVEL REST API
+      </p>
+    </div>
+  </footer>
+
+  <script src="./js/config.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/auth.js"></script>
+  <script>
+    const regPwInput = document.getElementById('register-password');
+    const regPwToggle = document.getElementById('toggle-register-password');
+    regPwToggle?.addEventListener('click', () => {
+      const show = regPwInput.type === 'password';
+      regPwInput.type = show ? 'text' : 'password';
+      regPwToggle.textContent = show ? 'TUTUP' : 'LIHAT';
+    });
+  </script>
+</body>
+</html>

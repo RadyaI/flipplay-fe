@@ -1,0 +1,425 @@
+@import "tailwindcss";
+
+/* ==========================================
+   Design Tokens — FlipPlay Comic Zine Brutalism
+   ========================================== */
+@theme {
+  /* Palette */
+  --color-fp-cream: #fff8e7;
+  --color-fp-paper: #ffffff;
+  --color-fp-ink: #111111;
+  --color-fp-muted: #4a463d;
+
+  --color-fp-yellow: #ffd43b;
+  --color-fp-pink: #ff78b5;
+  --color-fp-blue: #74c0fc;
+  --color-fp-mint: #7ce39e;
+  --color-fp-lavender: #b197fc;
+  --color-fp-orange: #ffa94d;
+  --color-fp-red: #ff4d4d;
+
+  /* Typography */
+  --font-display: "Space Grotesk", "Plus Jakarta Sans", sans-serif;
+  --font-body: "Plus Jakarta Sans", "Space Grotesk", sans-serif;
+  --font-mono: "Space Mono", "JetBrains Mono", monospace;
+}
+
+/* ==========================================
+   Base Layer
+   ========================================== */
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--color-fp-cream);
+    color: var(--color-fp-ink);
+    font-family: var(--font-body);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: var(--color-fp-pink);
+    color: var(--color-fp-ink);
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-fp-cream);
+    border-left: 2px solid var(--color-fp-ink);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-fp-yellow);
+    border: 2px solid var(--color-fp-ink);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-fp-pink);
+  }
+}
+
+/* ==========================================
+   Background Textures (Halftone & Paper Grid)
+   ========================================== */
+@layer utilities {
+  .bg-halftone-yellow {
+    background-color: var(--color-fp-yellow);
+    background-image: radial-gradient(rgba(17, 17, 17, 0.16) 1.5px, transparent 1.5px);
+    background-size: 16px 16px;
+  }
+
+  .bg-halftone-cream {
+    background-color: var(--color-fp-cream);
+    background-image: radial-gradient(rgba(17, 17, 17, 0.1) 1.25px, transparent 1.25px);
+    background-size: 18px 18px;
+  }
+
+  .bg-halftone-pink {
+    background-color: var(--color-fp-pink);
+    background-image: radial-gradient(rgba(17, 17, 17, 0.14) 1.4px, transparent 1.4px);
+    background-size: 15px 15px;
+  }
+
+  .bg-grid-paper {
+    background-color: var(--color-fp-cream);
+    background-image:
+      linear-gradient(to right, rgba(17, 17, 17, 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(17, 17, 17, 0.08) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  /* Hard Offset Shadows */
+  .neo-shadow-xs {
+    box-shadow: 2px 2px 0 var(--color-fp-ink);
+  }
+
+  .neo-shadow-sm {
+    box-shadow: 3px 3px 0 var(--color-fp-ink);
+  }
+
+  .neo-shadow {
+    box-shadow: 4px 4px 0 var(--color-fp-ink);
+  }
+
+  .neo-shadow-md {
+    box-shadow: 6px 6px 0 var(--color-fp-ink);
+  }
+
+  .neo-shadow-lg {
+    box-shadow: 8px 8px 0 var(--color-fp-ink);
+  }
+
+  /* Outlined / Hollow Comic Text */
+  .text-outline-ink {
+    color: transparent;
+    -webkit-text-stroke: 2.5px var(--color-fp-ink);
+    paint-order: stroke fill;
+  }
+
+  .text-outline-ink-sm {
+    color: transparent;
+    -webkit-text-stroke: 1.6px var(--color-fp-ink);
+    paint-order: stroke fill;
+  }
+
+  .text-outline-white {
+    color: transparent;
+    -webkit-text-stroke: 2px #ffffff;
+    paint-order: stroke fill;
+  }
+
+  /* Hand-drawn Wavy Underline */
+  .underline-wavy-marker {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 12' preserveAspectRatio='none'%3E%3Cpath d='M0 7 Q10 1 20 7 T40 7 T60 7 T80 7' fill='none' stroke='%23111111' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: repeat-x;
+    background-position: 0 100%;
+    background-size: 56px 10px;
+    padding-bottom: 10px;
+  }
+
+  /* Drop shadow for SVG / clipped stickers */
+  .sticker-drop {
+    filter: drop-shadow(3px 3px 0 var(--color-fp-ink));
+  }
+
+  .sticker-drop-sm {
+    filter: drop-shadow(2px 2px 0 var(--color-fp-ink));
+  }
+
+  /* Stripe texture for progress bar */
+  .bg-stripe-progress {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      rgba(17, 17, 17, 0.14) 0px,
+      rgba(17, 17, 17, 0.14) 6px,
+      transparent 6px,
+      transparent 12px
+    );
+  }
+}
+
+/* ==========================================
+   Reusable Neo-Brutalist Components
+   ========================================== */
+@layer components {
+  /* Tactile Press Buttons */
+  .neo-btn {
+    border: 3px solid var(--color-fp-ink);
+    box-shadow: 4px 4px 0 var(--color-fp-ink);
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    transition: transform 90ms ease, box-shadow 90ms ease, background-color 90ms ease;
+    cursor: pointer;
+  }
+
+  .neo-btn:hover:not(:disabled) {
+    transform: translate(-1.5px, -1.5px);
+    box-shadow: 5.5px 5.5px 0 var(--color-fp-ink);
+  }
+
+  .neo-btn:active:not(:disabled) {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0 var(--color-fp-ink);
+  }
+
+  .neo-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+
+  .neo-btn-sm {
+    border: 2.5px solid var(--color-fp-ink);
+    box-shadow: 3px 3px 0 var(--color-fp-ink);
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    transition: transform 90ms ease, box-shadow 90ms ease, background-color 90ms ease;
+    cursor: pointer;
+  }
+
+  .neo-btn-sm:hover:not(:disabled) {
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 var(--color-fp-ink);
+  }
+
+  .neo-btn-sm:active:not(:disabled) {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--color-fp-ink);
+  }
+
+  .neo-btn-sm:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  /* Panels & Cards */
+  .neo-panel {
+    background-color: var(--color-fp-paper);
+    border: 3px solid var(--color-fp-ink);
+    box-shadow: 6px 6px 0 var(--color-fp-ink);
+  }
+
+  .neo-card {
+    background-color: var(--color-fp-paper);
+    border: 3px solid var(--color-fp-ink);
+    box-shadow: 5px 5px 0 var(--color-fp-ink);
+    transition: transform 110ms ease, box-shadow 110ms ease;
+  }
+
+  .neo-card-hover:hover {
+    transform: translate(-2px, -3px);
+    box-shadow: 8px 8px 0 var(--color-fp-ink);
+  }
+
+  /* Polaroid / Collage Frame */
+  .polaroid-frame {
+    border: 3px solid var(--color-fp-ink);
+    box-shadow: 6px 6px 0 var(--color-fp-ink);
+    padding: 8px 8px 26px 8px;
+    transition: transform 180ms ease, box-shadow 180ms ease;
+  }
+
+  .polaroid-frame:hover {
+    box-shadow: 9px 9px 0 var(--color-fp-ink);
+    z-index: 20;
+  }
+
+  /* Washi Tape Sticker */
+  .washi-tape {
+    position: absolute;
+    height: 18px;
+    width: 68px;
+    border: 2px solid var(--color-fp-ink);
+    opacity: 0.92;
+    box-shadow: 2px 2px 0 rgba(17, 17, 17, 0.2);
+    pointer-events: none;
+    z-index: 10;
+  }
+
+  /* Highlighted Word Block in Headline */
+  .highlight-chip {
+    display: inline-block;
+    border: 3px solid var(--color-fp-ink);
+    box-shadow: 4px 4px 0 var(--color-fp-ink);
+    padding: 0 0.28em 0.06em;
+    line-height: 1.05;
+  }
+
+  /* Tilted Sticker Badge */
+  .neo-sticker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    border: 2.5px solid var(--color-fp-ink);
+    box-shadow: 3px 3px 0 var(--color-fp-ink);
+    font-family: var(--font-mono);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  /* Form Controls */
+  .neo-input {
+    width: 100%;
+    background-color: var(--color-fp-paper);
+    color: var(--color-fp-ink);
+    border: 2.5px solid var(--color-fp-ink);
+    padding: 0.65rem 0.9rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    outline: none;
+    transition: box-shadow 100ms ease, transform 100ms ease, background-color 100ms ease;
+  }
+
+  .neo-input::placeholder {
+    color: rgba(74, 70, 61, 0.55);
+  }
+
+  .neo-input:focus {
+    background-color: #fffdf5;
+    box-shadow: 4px 4px 0 var(--color-fp-ink);
+    transform: translate(-1px, -1px);
+  }
+
+  .neo-input-error {
+    border-color: var(--color-fp-red) !important;
+    background-color: #fff2f2 !important;
+    box-shadow: 3px 3px 0 var(--color-fp-red) !important;
+  }
+
+  .neo-file-input {
+    display: block;
+    width: 100%;
+    background-color: var(--color-fp-cream);
+    color: var(--color-fp-ink);
+    border: 2.5px dashed var(--color-fp-ink);
+    padding: 0.6rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    cursor: pointer;
+    transition: background-color 100ms ease;
+  }
+
+  .neo-file-input:hover {
+    background-color: #fff3c4;
+  }
+
+  .neo-file-input::file-selector-button {
+    margin-right: 0.75rem;
+    padding: 0.4rem 0.85rem;
+    background-color: var(--color-fp-yellow);
+    color: var(--color-fp-ink);
+    border: 2px solid var(--color-fp-ink);
+    box-shadow: 2px 2px 0 var(--color-fp-ink);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+  }
+
+  .neo-file-input::file-selector-button:hover {
+    background-color: var(--color-fp-pink);
+  }
+
+  /* Marquee Ribbon */
+  .marquee-viewport {
+    overflow: hidden;
+    white-space: nowrap;
+    user-select: none;
+  }
+
+  .marquee-track {
+    display: inline-flex;
+    width: max-content;
+    animation: fp-marquee-left 22s linear infinite;
+  }
+
+  .marquee-track-reverse {
+    display: inline-flex;
+    width: max-content;
+    animation: fp-marquee-right 26s linear infinite;
+  }
+
+  .marquee-viewport:hover .marquee-track,
+  .marquee-viewport:hover .marquee-track-reverse {
+    animation-play-state: paused;
+  }
+
+  /* Skeleton Block Pulse */
+  .neo-skeleton {
+    background: linear-gradient(90deg, #f3e8cc 25%, #ffeaa0 50%, #f3e8cc 75%);
+    background-size: 200% 100%;
+    animation: fp-shimmer 1.3s ease-in-out infinite;
+  }
+}
+
+/* ==========================================
+   Keyframes
+   ========================================== */
+@keyframes fp-marquee-left {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes fp-marquee-right {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+@keyframes fp-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .marquee-track-reverse,
+  .neo-skeleton {
+    animation: none;
+  }
+}

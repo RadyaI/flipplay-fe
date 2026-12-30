@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FlipPlay — Katalog Series &amp; Movie</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@600;700&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./css/output.css" />
+</head>
+<body class="min-h-screen bg-fp-cream text-fp-ink">
+
+  <!-- ========================================== -->
+  <!-- STICKY COMIC ZINE NAVBAR                   -->
+  <!-- ========================================== -->
+  <header class="sticky top-0 z-40 bg-fp-cream border-b-[3px] border-fp-ink">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between gap-3">
+      <!-- Brand Logo: [Flip] Play -->
+      <div class="flex items-center gap-5 lg:gap-7">
+        <a href="index.html" class="inline-flex items-center gap-1.5 group">
+          <span class="inline-block px-2.5 py-1 bg-fp-yellow border-[3px] border-fp-ink neo-shadow-xs font-display font-extrabold text-lg sm:text-xl leading-none tracking-tight text-fp-ink -rotate-2 group-hover:rotate-0 transition-transform">
+            Flip
+          </span>
+          <span class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-fp-ink">
+            Play
+          </span>
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <nav class="hidden md:flex items-center gap-2">
+          <button
+            type="button"
+            data-tab-switch="catalog"
+            data-tab-style="nav"
+            class="px-3.5 py-1.5 font-display text-xs font-bold uppercase tracking-wider border-2 border-fp-ink bg-fp-yellow neo-shadow-xs text-fp-ink transition cursor-pointer"
+          >
+            Katalog
+          </button>
+
+          <button
+            type="button"
+            data-auth-menu
+            data-display="inline-flex"
+            data-tab-switch="collection"
+            data-tab-style="nav"
+            class="hidden items-center gap-2 px-3.5 py-1.5 font-display text-xs font-bold uppercase tracking-wider border-2 border-transparent bg-transparent hover:border-fp-ink hover:bg-fp-paper text-fp-ink transition cursor-pointer"
+          >
+            <span>Koleksiku</span>
+            <span
+              data-collection-count
+              class="font-mono text-[10px] font-bold px-1.5 py-0.5 border-2 border-fp-ink bg-fp-mint text-fp-ink leading-none"
+            >
+              0
+            </span>
+          </button>
+
+          <a
+            href="creator.html"
+            data-creator-menu
+            data-display="inline-flex"
+            class="hidden items-center gap-1.5 px-3.5 py-1.5 font-display text-xs font-bold uppercase tracking-wider border-2 border-fp-ink bg-fp-lavender hover:bg-fp-pink neo-shadow-xs text-fp-ink transition"
+          >
+            <span>★ Creator Studio</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Auth Actions -->
+      <div class="flex items-center gap-2">
+        <!-- Guest State -->
+        <div id="nav-guest-actions" data-display="flex" class="flex items-center gap-2.5">
+          <a
+            href="login.html"
+            class="neo-btn-sm px-3.5 py-2 text-xs uppercase bg-fp-paper hover:bg-fp-yellow text-fp-ink"
+          >
+            Masuk
+          </a>
+          <a
+            href="register.html"
+            class="neo-btn-sm px-4 py-2 text-xs uppercase bg-fp-pink hover:bg-fp-yellow text-fp-ink"
+          >
+            Daftar →
+          </a>
+        </div>
+
+        <!-- Logged-In State -->
+        <div id="nav-user-actions" data-display="flex" class="hidden items-center gap-2">
+          <a
+            href="creator.html"
+            data-creator-menu
+            data-display="inline-flex md:hidden"
+            class="hidden items-center px-2.5 py-1.5 font-display text-[11px] font-bold uppercase border-2 border-fp-ink bg-fp-lavender neo-shadow-xs text-fp-ink"
+          >
+            Studio
+          </a>
+
+          <div class="hidden sm:flex items-center gap-2 px-2.5 py-1.5 bg-fp-paper border-[2.5px] border-fp-ink neo-shadow-xs">
+            <span id="nav-user-name" class="text-xs font-extrabold text-fp-ink max-w-[110px] truncate">Pengguna</span>
+            <span id="nav-user-role" class="font-mono text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 border-2 border-fp-ink bg-fp-blue text-fp-ink">
+              USER
+            </span>
+          </div>
+
+          <button
+            type="button"
+            id="verify-session-btn"
+            title="Cek status sesi JWT (/api/auth/me)"
+            class="neo-btn-sm px-3 py-1.5 text-[11px] uppercase bg-fp-paper hover:bg-fp-blue text-fp-ink"
+          >
+            Cek Sesi
+          </button>
+
+          <button
+            type="button"
+            data-logout-btn
+            class="neo-btn-sm px-3 py-1.5 text-[11px] uppercase bg-fp-red hover:bg-fp-ink text-white"
+          >
+            Keluar
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================== -->
+  <!-- HERO SECTION: HALFTONE YELLOW + POLAROIDS  -->
+  <!-- ========================================== -->
+  <section class="relative bg-halftone-yellow border-b-[3px] border-fp-ink overflow-x-clip">
+    <!-- Decorative Floating Sparkles -->
+    <svg class="hidden lg:block pointer-events-none absolute top-10 left-8 w-8 h-8 text-fp-pink sticker-drop-sm" viewBox="0 0 32 32" fill="currentColor" stroke="#111111" stroke-width="2">
+      <path d="M16 2 L19.5 12.5 L30 16 L19.5 19.5 L16 30 L12.5 19.5 L2 16 L12.5 12.5 Z" />
+    </svg>
+    <svg class="hidden lg:block pointer-events-none absolute bottom-14 left-[44%] w-7 h-7 text-fp-blue sticker-drop-sm rotate-12" viewBox="0 0 32 32" fill="currentColor" stroke="#111111" stroke-width="2">
+      <path d="M16 2 L19.5 12.5 L30 16 L19.5 19.5 L16 30 L12.5 19.5 L2 16 L12.5 12.5 Z" />
+    </svg>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-16 lg:pt-14 lg:pb-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+
+        <!-- Left Column: Pop-Editorial Copy & CTAs -->
+        <div class="lg:col-span-7 relative z-10">
+          <!-- Tilted Top Sticker -->
+          <div class="inline-flex flex-wrap items-center gap-2.5 mb-5">
+            <span class="neo-sticker text-[11px] px-3 py-1 bg-fp-paper text-fp-ink -rotate-2">
+              <span class="inline-block h-2 w-2 rounded-full bg-fp-pink border border-fp-ink"></span>
+              FLIPPLAY ZINE • LIVE CATALOG
+            </span>
+            <span
+              data-catalog-total-label
+              class="neo-sticker text-[11px] px-3 py-1 bg-fp-mint text-fp-ink rotate-2"
+            >
+              — JUDUL
+            </span>
+          </div>
+
+          <!-- Mixed Comic Display Headline -->
+          <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[58px] leading-[1.06] tracking-tight text-fp-ink">
+            SATU TEMPAT BUAT
+            <span class="text-outline-ink tracking-wide">NONTON</span>
+            <span class="highlight-chip bg-fp-pink -rotate-1 my-1">SERIES</span>
+            &amp;
+            <span class="highlight-chip bg-fp-blue rotate-1 my-1">MOVIE</span>
+            <span class="inline-block underline-wavy-marker">PILIHANMU!</span>
+          </h1>
+
+          <p class="mt-5 text-sm sm:text-base font-semibold text-fp-ink/90 leading-relaxed max-w-xl">
+            Eksplor katalog rilisan terbaru, simpan tontonan favorit ke
+            <span class="px-1.5 py-0.5 bg-fp-paper border-2 border-fp-ink font-bold">Koleksiku</span>,
+            dan catat progress episode nontonmu biar nggak lupa sampai mana.
+          </p>
+
+          <!-- CTA Row + Hand-drawn "KLIK SINI" Arrow -->
+          <div class="mt-7 flex flex-wrap items-center gap-4">
+            <div class="relative inline-flex items-center">
+              <a
+                href="#vibe-workspace"
+                class="neo-btn inline-flex items-center gap-2 px-6 py-3.5 bg-fp-pink hover:bg-fp-paper text-fp-ink text-sm uppercase"
+              >
+                <span>Jelajahi Katalog</span>
+                <span class="font-mono text-base leading-none">↓</span>
+              </a>
+
+              <!-- Hand-drawn arrow callout (desktop) -->
+              <div class="hidden sm:flex items-center gap-1 ml-3 -mt-5 rotate-6 pointer-events-none select-none">
+                <svg class="w-9 h-7 text-fp-ink" viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M44 6 C30 2, 16 8, 6 22" />
+                  <path d="M14 23 L5 23 L7 14" />
+                </svg>
+                <span class="font-mono text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 bg-fp-paper border-2 border-fp-ink">
+                  KLIK SINI
+                </span>
+              </div>
+            </div>
+
+            <!-- Creator Studio CTA (Hanya tampil jika role === creator) -->
+            <a
+              href="creator.html"
+              data-creator-menu
+              data-display="inline-flex"
+              class="hidden neo-btn items-center gap-2 px-5 py-3.5 bg-fp-lavender hover:bg-fp-mint text-fp-ink text-sm uppercase"
+            >
+              <span>★ Buka Creator Studio</span>
+              <span>→</span>
+            </a>
+          </div>
+
+          <!-- Tilted Feature Chips -->
+          <div class="mt-7 flex flex-wrap items-center gap-2.5">
+            <span class="neo-sticker text-[10px] px-2.5 py-1 bg-fp-paper text-fp-ink -rotate-1">
+              ✓ SEARCH INSTAN
+            </span>
+            <span class="neo-sticker text-[10px] px-2.5 py-1 bg-fp-mint text-fp-ink rotate-1">
+              ✓ TRACK EPISODE
+            </span>
+            <span class="neo-sticker text-[10px] px-2.5 py-1 bg-fp-orange text-fp-ink -rotate-1">
+              ✓ ANTI RIBET
+            </span>
+          </div>
+        </div>
+
+        <!-- Right Column: Scrapbook Polaroid Collage -->
+        <div class="lg:col-span-5 relative pt-2 pb-4 sm:px-4">
+          <!-- Jagged Starburst Sticker: ANTI BINGUNG! -->
+          <div class="pointer-events-none absolute -top-4 right-1 sm:right-0 z-40 rotate-12 sticker-drop">
+            <div class="relative w-24 h-24 flex items-center justify-center">
+              <svg class="absolute inset-0 w-full h-full text-fp-pink" viewBox="0 0 100 100" fill="currentColor" stroke="#111111" stroke-width="3">
+                <polygon points="50,3 59,19 77,11 76,29 95,33 84,48 97,62 80,68 83,86 65,81 57,97 45,84 29,94 27,76 9,77 18,61 4,48 20,40 13,22 31,24 38,6 50,18" />
+              </svg>
+              <span class="relative font-display font-extrabold text-[11px] leading-tight text-center text-fp-ink uppercase px-2">
+                ANTI<br />BINGUNG!
+              </span>
+            </div>
+          </div>
+
+          <!-- 4-Slot Collage Grid (Otomatis diisi thumbnail API oleh main.js) -->
+          <div id="hero-polaroid-collage" class="grid grid-cols-2 gap-3 sm:gap-4 items-start">
+            <div class="polaroid-frame relative bg-fp-paper -rotate-3 sm:-rotate-6">
+              <span class="washi-tape bg-fp-pink/90 -top-2.5 left-1/2 -translate-x-1/2 rotate-1"></span>
+              <div class="aspect-[4/3] border-[2.5px] border-fp-ink neo-skeleton"></div>
+              <div class="mt-2 h-3 w-2/3 border-2 border-fp-ink neo-skeleton"></div>
+            </div>
+            <div class="polaroid-frame relative bg-fp-pink rotate-3 sm:rotate-5 mt-3 sm:mt-4">
+              <div class="aspect-[4/3] border-[2.5px] border-fp-ink neo-skeleton"></div>
+              <div class="mt-2 h-3 w-2/3 border-2 border-fp-ink neo-skeleton"></div>
+            </div>
+            <div class="polaroid-frame relative bg-fp-blue rotate-2 sm:rotate-3 -mt-3 sm:-mt-5">
+              <span class="washi-tape bg-fp-lavender/90 -top-3 left-3 -rotate-30"></span>
+              <div class="aspect-[4/3] border-[2.5px] border-fp-ink neo-skeleton"></div>
+              <div class="mt-2 h-3 w-2/3 border-2 border-fp-ink neo-skeleton"></div>
+            </div>
+            <div class="polaroid-frame relative bg-fp-mint -rotate-2 sm:-rotate-3 -mt-4 sm:-mt-6">
+              <span class="washi-tape bg-fp-yellow/90 -top-2.5 right-4 rotate-6"></span>
+              <div class="aspect-[4/3] border-[2.5px] border-fp-ink neo-skeleton"></div>
+              <div class="mt-2 h-3 w-2/3 border-2 border-fp-ink neo-skeleton"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================== -->
+  <!-- DOUBLE CRISS-CROSS MARQUEE RIBBON          -->
+  <!-- ========================================== -->
+  <div class="relative z-20 -mt-5 mb-2 overflow-x-clip py-3 pointer-events-none">
+    <!-- Ribbon 1: Black with Yellow Text -->
+    <div class="marquee-viewport bg-fp-ink text-fp-yellow border-y-[3px] border-fp-ink py-2.5 -rotate-1 scale-[1.03] neo-shadow-sm">
+      <div class="marquee-track font-display font-extrabold text-xs sm:text-sm uppercase tracking-[0.14em]">
+        <span class="px-5">★ SERIES TERBARU</span>
+        <span class="px-5">✦ MOVIE PILIHAN</span>
+        <span class="px-5">★ TRACK EPISODE</span>
+        <span class="px-5">✦ FLIPPLAY CATALOG</span>
+        <span class="px-5">★ NO SPOILER ZONE</span>
+        <span class="px-5">✦ CREATOR STUDIO</span>
+        <span class="px-5">★ SERIES TERBARU</span>
+        <span class="px-5">✦ MOVIE PILIHAN</span>
+        <span class="px-5">★ TRACK EPISODE</span>
+        <span class="px-5">✦ FLIPPLAY CATALOG</span>
+        <span class="px-5">★ NO SPOILER ZONE</span>
+        <span class="px-5">✦ CREATOR STUDIO</span>
+      </div>
+    </div>
+
+    <!-- Ribbon 2: Hot Pink with Ink Text -->
+    <div class="marquee-viewport bg-fp-pink text-fp-ink border-y-[3px] border-fp-ink py-2 rotate-1 -mt-2 scale-[1.03] neo-shadow-xs">
+      <div class="marquee-track-reverse font-mono font-bold text-[11px] sm:text-xs uppercase tracking-[0.16em]">
+        <span class="px-5">▶ WATCHLIST READY</span>
+        <span class="px-5">• BINGE MODE ON</span>
+        <span class="px-5">▶ SIMPAN KOLEKSI</span>
+        <span class="px-5">• UPDATE PROGRESS</span>
+        <span class="px-5">▶ CURATED BY CREATORS</span>
+        <span class="px-5">• GEN-Z STREAM ZINE</span>
+        <span class="px-5">▶ WATCHLIST READY</span>
+        <span class="px-5">• BINGE MODE ON</span>
+        <span class="px-5">▶ SIMPAN KOLEKSI</span>
+        <span class="px-5">• UPDATE PROGRESS</span>
+        <span class="px-5">▶ CURATED BY CREATORS</span>
+        <span class="px-5">• GEN-Z STREAM ZINE</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MAIN WORKSPACE: STATS + KATALOG + KOLEKSI  -->
+  <!-- ========================================== -->
+  <main id="vibe-workspace" class="bg-grid-paper min-h-[60vh] pb-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-10">
+
+      <!-- THE VIBE GRID — Crisp Stat Boxes -->
+      <section class="mb-10">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div class="flex items-center gap-3">
+            <span class="neo-sticker text-xs px-3 py-1 bg-fp-ink text-fp-yellow -rotate-2">
+              ★ THE VIBE GRID
+            </span>
+            <h2 class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-fp-ink">
+              Ringkasan FlipPlay
+            </h2>
+          </div>
+          <span class="font-mono text-[11px] font-bold uppercase text-fp-muted">
+            // LIVE REST API SYNC
+          </span>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="neo-card p-4 sm:p-5 bg-fp-paper">
+            <span class="inline-block font-mono text-[10px] font-bold uppercase px-2 py-0.5 border-2 border-fp-ink bg-fp-yellow text-fp-ink">
+              TOTAL KATALOG
+            </span>
+            <p id="catalog-total" class="mt-3 font-display font-extrabold text-3xl sm:text-4xl text-fp-ink leading-none">
+              —
+            </p>
+            <p class="mt-1.5 font-mono text-[11px] font-bold text-fp-muted uppercase">
+              Judul Terpublikasi
+            </p>
+          </div>
+
+          <div class="neo-card p-4 sm:p-5 bg-fp-paper">
+            <span class="inline-block font-mono text-[10px] font-bold uppercase px-2 py-0.5 border-2 border-fp-ink bg-fp-pink text-fp-ink">
+              JENIS KONTEN
+            </span>
+            <p class="mt-3 font-display font-extrabold text-3xl sm:text-4xl text-fp-ink leading-none">
+              2
+            </p>
+            <p class="mt-1.5 font-mono text-[11px] font-bold text-fp-muted uppercase">
+              Series &amp; Movie
+            </p>
+          </div>
+
+          <div class="neo-card p-4 sm:p-5 bg-fp-paper">
+            <span class="inline-block font-mono text-[10px] font-bold uppercase px-2 py-0.5 border-2 border-fp-ink bg-fp-mint text-fp-ink">
+              KOLEKSIKU
+            </span>
+            <p data-collection-count class="mt-3 font-display font-extrabold text-3xl sm:text-4xl text-fp-ink leading-none">
+              0
+            </p>
+            <p class="mt-1.5 font-mono text-[11px] font-bold text-fp-muted uppercase">
+              Tersimpan di Akunmu
+            </p>
+          </div>
+
+          <div class="neo-card p-4 sm:p-5 bg-fp-paper">
+            <span class="inline-block font-mono text-[10px] font-bold uppercase px-2 py-0.5 border-2 border-fp-ink bg-fp-blue text-fp-ink">
+              AKUN &amp; AKSES
+            </span>
+            <p class="mt-3 font-display font-extrabold text-3xl sm:text-4xl text-fp-ink leading-none">
+              100%
+            </p>
+            <p class="mt-1.5 font-mono text-[11px] font-bold text-fp-muted uppercase">
+              Gratis + JWT Aman
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTROL PANEL: TAB SWITCHER + SEARCH + FILTER -->
+      <section class="neo-panel p-5 sm:p-6 mb-8 bg-fp-cream">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <!-- Tab Switcher (Semua Katalog vs Koleksiku) -->
+          <div class="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              data-tab-switch="catalog"
+              class="neo-btn-sm px-5 py-2.5 text-xs uppercase bg-fp-pink text-fp-ink"
+            >
+              Semua Katalog
+            </button>
+
+            <button
+              type="button"
+              data-auth-menu
+              data-display="inline-flex"
+              data-tab-switch="collection"
+              class="hidden neo-btn-sm items-center gap-2 px-5 py-2.5 text-xs uppercase bg-fp-paper text-fp-ink"
+            >
+              <span>Koleksiku</span>
+              <span
+                data-collection-count
+                class="font-mono text-[10px] font-bold px-1.5 py-0.5 border-2 border-fp-ink bg-fp-yellow text-fp-ink leading-none"
+              >
+                0
+              </span>
+            </button>
+          </div>
+
+          <span class="font-mono text-[11px] font-bold uppercase px-2.5 py-1 border-2 border-fp-ink bg-fp-paper text-fp-ink">
+            FLIPPLAY ARCHIVE
+          </span>
+        </div>
+
+        <!-- Search & Type Filter Bar (Aktif di tab Katalog) -->
+        <div
+          id="catalog-controls"
+          class="mt-5 pt-5 border-t-[3px] border-dashed border-fp-ink/35 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4"
+        >
+          <form id="search-form" class="relative flex-1 max-w-xl">
+            <svg
+              class="w-4 h-4 text-fp-ink absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2.6"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+            </svg>
+            <input
+              type="search"
+              id="search-input"
+              placeholder="Cari judul series atau movie favoritmu..."
+              class="neo-input pl-10 pr-4 py-2.5"
+            />
+          </form>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              data-type-filter="all"
+              class="neo-btn-sm px-4 py-2 text-xs uppercase text-fp-ink bg-fp-pink"
+            >
+              Semua
+            </button>
+            <button
+              type="button"
+              data-type-filter="series"
+              class="neo-btn-sm px-4 py-2 text-xs uppercase bg-fp-paper text-fp-ink hover:bg-fp-cream"
+            >
+              Series
+            </button>
+            <button
+              type="button"
+              data-type-filter="movie"
+              class="neo-btn-sm px-4 py-2 text-xs uppercase bg-fp-paper text-fp-ink hover:bg-fp-cream"
+            >
+              Movie
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- TAB 1: KATALOG PUBLIK                      -->
+      <!-- ========================================== -->
+      <section id="catalog-section">
+        <div class="flex items-center justify-between mb-4 min-h-[24px]">
+          <p id="catalog-status" class="font-mono text-xs font-bold uppercase text-fp-ink"></p>
+        </div>
+
+        <!-- Error State -->
+        <div
+          id="media-error-state"
+          class="hidden neo-panel p-8 text-center max-w-lg mx-auto my-8 bg-[#ffd6d6]"
+        >
+          <div class="w-12 h-12 border-[3px] border-fp-ink bg-fp-red text-white neo-shadow-xs flex items-center justify-center mx-auto mb-4 font-display font-extrabold text-xl">
+            !
+          </div>
+          <h2 class="font-display font-extrabold text-xl uppercase text-fp-ink">Gagal Memuat Katalog</h2>
+          <p id="media-error-message" class="mt-2 text-sm font-medium text-fp-ink leading-relaxed"></p>
+          <button
+            type="button"
+            id="retry-load-btn"
+            class="neo-btn-sm mt-5 px-5 py-2.5 text-xs uppercase bg-fp-yellow hover:bg-fp-pink text-fp-ink"
+          >
+            Coba Muat Ulang
+          </button>
+        </div>
+
+        <!-- Empty State -->
+        <div
+          id="media-empty-state"
+          class="hidden neo-panel p-10 text-center max-w-lg mx-auto my-8 bg-fp-paper"
+        >
+          <span class="neo-sticker text-[11px] px-3 py-1 bg-fp-yellow text-fp-ink -rotate-2">
+            0 RESULTS FOUND
+          </span>
+          <h2 class="mt-4 font-display font-extrabold text-xl text-fp-ink">
+            Belum ada konten yang cocok
+          </h2>
+          <p class="mt-2 text-sm font-medium text-fp-muted">
+            Coba ubah kata kunci pencarian atau pilih filter tipe media lain di atas.
+          </p>
+        </div>
+
+        <!-- Media Grid -->
+        <div
+          id="media-grid"
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
+        ></div>
+
+        <!-- Pagination -->
+        <div id="pagination" class="mt-12 flex justify-center"></div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- TAB 2: KOLEKSIKU (WATCHLIST & PROGRESS)    -->
+      <!-- ========================================== -->
+      <section id="collection-section" class="hidden">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
+          <div>
+            <span class="neo-sticker text-[11px] px-3 py-1 bg-fp-mint text-fp-ink -rotate-1">
+              ★ MY WATCHLIST
+            </span>
+            <h2 class="font-display font-extrabold text-3xl text-fp-ink mt-3">
+              Koleksiku
+            </h2>
+          </div>
+          <p class="text-xs sm:text-sm font-semibold text-fp-muted max-w-md">
+            Update progress episode tontonanmu (khusus Series) atau hapus konten dari koleksi kapan saja.
+          </p>
+        </div>
+
+        <!-- Collection Error State -->
+        <div
+          id="collection-error-state"
+          class="hidden neo-panel p-8 text-center max-w-lg mx-auto my-8 bg-[#ffd6d6]"
+        >
+          <h3 class="font-display font-extrabold text-xl uppercase text-fp-ink">Gagal Memuat Koleksi</h3>
+          <p id="collection-error-message" class="mt-2 text-sm font-medium text-fp-ink"></p>
+          <button
+            type="button"
+            id="retry-collection-btn"
+            class="neo-btn-sm mt-5 px-5 py-2.5 text-xs uppercase bg-fp-yellow hover:bg-fp-pink text-fp-ink"
+          >
+            Muat Ulang Koleksi
+          </button>
+        </div>
+
+        <!-- Collection Empty State -->
+        <div
+          id="collection-empty-state"
+          class="hidden neo-panel p-10 text-center max-w-lg mx-auto my-8 bg-fp-paper"
+        >
+          <span class="neo-sticker text-[11px] px-3 py-1 bg-fp-blue text-fp-ink rotate-2">
+            EMPTY WATCHLIST
+          </span>
+          <h3 class="mt-4 font-display font-extrabold text-xl text-fp-ink">
+            Koleksimu masih kosong nih
+          </h3>
+          <p class="mt-2 text-sm font-medium text-fp-muted">
+            Klik tombol <span class="px-1.5 py-0.5 bg-fp-yellow border-2 border-fp-ink font-bold text-fp-ink">+ KOLEKSI</span> pada film atau series di katalog buat nyimpen di sini.
+          </p>
+          <button
+            type="button"
+            id="empty-back-to-catalog"
+            class="neo-btn mt-6 px-5 py-2.5 text-xs uppercase bg-fp-pink hover:bg-fp-yellow text-fp-ink"
+          >
+            Jelajahi Katalog →
+          </button>
+        </div>
+
+        <!-- Collection Grid -->
+        <div
+          id="collection-grid"
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+        ></div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ========================================== -->
+  <!-- FOOTER ZINE                                -->
+  <!-- ========================================== -->
+  <footer class="bg-fp-ink text-fp-cream border-t-[3px] border-fp-ink">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <span class="px-2 py-0.5 bg-fp-yellow text-fp-ink border-2 border-fp-cream font-display font-extrabold text-sm -rotate-2">
+          Flip
+        </span>
+        <span class="font-display font-extrabold text-base text-fp-cream">Play</span>
+        <span class="font-mono text-xs text-fp-cream/60 ml-2">// COMIC ZINE EDITION</span>
+      </div>
+      <p class="font-mono text-[11px] text-fp-cream/75 uppercase tracking-wider text-center sm:text-right">
+        HTML + TAILWIND V4 • INTEGRATED WITH LARAVEL REST API
+      </p>
+    </div>
+  </footer>
+
+  <!-- ========================================== -->
+  <!-- MODAL DETAIL MEDIA (COMIC PANEL)           -->
+  <!-- ========================================== -->
+  <div
+    id="media-detail-modal"
+    class="hidden fixed inset-0 z-50 bg-fp-ink/75 overflow-y-auto"
+  >
+    <div data-modal-overlay class="min-h-full flex items-center justify-center p-4">
+      <div class="w-full max-w-xl bg-fp-paper border-[3px] border-fp-ink neo-shadow-lg overflow-hidden">
+        <!-- Modal Top Strip -->
+        <div class="flex items-center justify-between px-4 py-2.5 bg-fp-yellow border-b-[3px] border-fp-ink">
+          <span class="font-mono text-xs font-bold uppercase tracking-wider text-fp-ink">
+            ★ DETAIL MEDIA FLIPPLAY
+          </span>
+          <button
+            type="button"
+            id="close-detail-modal"
+            aria-label="Tutup modal"
+            class="neo-btn-sm h-8 w-8 bg-fp-paper hover:bg-fp-pink text-fp-ink font-mono text-sm font-bold flex items-center justify-center"
+          >
+            ✕
+          </button>
+        </div>
+
+        <!-- Modal Thumbnail -->
+        <div class="p-3 bg-fp-cream border-b-[3px] border-fp-ink">
+          <div class="aspect-[16/9] border-[2.5px] border-fp-ink bg-fp-paper overflow-hidden">
+            <div id="modal-media-thumb" class="w-full h-full"></div>
+          </div>
+        </div>
+
+        <!-- Modal Body -->
+        <div class="p-6 bg-fp-paper">
+          <div class="flex flex-wrap items-center gap-2.5 mb-4">
+            <span
+              id="modal-media-type"
+              class="neo-sticker text-[10px] px-2.5 py-1 bg-fp-yellow text-fp-ink"
+            ></span>
+            <span
+              id="modal-media-year"
+              class="font-mono text-xs font-bold px-2.5 py-1 bg-fp-cream text-fp-ink border-2 border-fp-ink"
+            ></span>
+            <span
+              id="modal-media-duration"
+              class="font-mono text-xs font-bold px-2.5 py-1 bg-fp-mint text-fp-ink border-2 border-fp-ink"
+            ></span>
+          </div>
+
+          <h3 id="modal-media-title" class="font-display font-extrabold text-2xl sm:text-3xl leading-tight text-fp-ink"></h3>
+          <p id="modal-media-genre" class="mt-2 text-sm font-semibold text-fp-muted"></p>
+
+          <div class="mt-6 pt-5 border-t-[3px] border-dashed border-fp-ink/30 flex flex-wrap items-center justify-between gap-3">
+            <button
+              type="button"
+              id="modal-collection-btn"
+              class="neo-btn-sm px-4 py-2.5 text-xs uppercase bg-fp-pink hover:bg-fp-yellow text-fp-ink"
+            >
+              + Tambah ke Koleksi
+            </button>
+
+            <a
+              id="modal-media-url"
+              href="#"
+              target="_blank"
+              rel="noopener"
+              class="hidden items-center gap-1.5 font-mono text-xs font-bold uppercase text-fp-ink bg-fp-lavender hover:bg-fp-yellow border-2 border-fp-ink px-3 py-2 neo-shadow-xs transition-colors ml-auto"
+            >
+              Buka Cover Asli ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/config.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/auth.js"></script>
+  <script src="./js/main.js"></script>
+</body>
+</html>
